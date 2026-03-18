@@ -29,6 +29,8 @@ import SectionPanel from "./models/SectionPanel";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import SectionLinks from "./models/SectionLinks";
 import StageGlow from "./models/StageGlow";
+import BackgroundParticles from "./models/BackgroundParticles";
+import SparkleParticles from "./models/SparkleParticles";
 
 // const Crow = () => {
 //   const gltf = useGLTF("/assets/models/crow/scene.gltf");
@@ -50,31 +52,33 @@ function App() {
           }}
         >
           <color attach="background" args={["#050816"]} />
-          <fog attach="fog" args={["#050816", 10, 26]} />
-          <StageGlow />
+          {/* <fog attach="fog" args={["#050816", 10, 26]} /> */}
+          {/* <BackgroundParticles /> */}
+          <SparkleParticles />
+          {/* <StageGlow /> */}
           <RobotModel />
-          <spotLight
+          {/* <spotLight
             position={[0, 6, -6]}
             angle={0.45}
             penumbra={1}
             intensity={0.6}
             color="#38bdf8"
-          />
+          /> */}
           {/* <HeroGround /> */}
           {/* <NeonPad position={[1, 1, 1]} /> */}
           {/* <FloorGrid /> */}
           <SectionLinks activeLabel="INTRO" />
-          <SectionPanel label="INTRO" position={[-2, 0.02, -2]} active />
+          <SectionPanel label="ABOUT" position={[-2, 0.02, -2]} active />
           <SectionPanel label="SKILLS" position={[2, 0.02, -2]} />
           <SectionPanel label="PROJECTS" position={[-2, 0.02, 2]} />
           <SectionPanel label="CONTACT" position={[2, 0.02, 2]} />
           <FloorBase />
-          <ContactShadows
+          {/* <ContactShadows
             position={[0, 0.01, 0]}
             opacity={0.6}
             scale={10}
             blur={2}
-          />
+          /> */}
           {/* <ScrollControls pages={2}>
             <Scroll></Scroll>
             <Scroll html>
@@ -98,9 +102,6 @@ function App() {
           {/* <DebugLight /> */}
           <OrbitControls />
           <axesHelper args={[10]} />
-          <GizmoHelper>
-            <GizmoViewport />
-          </GizmoHelper>
           {/* <gridHelper args={[2, 2]} /> */}
           {/* <Grid infiniteGrid /> */}
           {/* <TransformControls>
@@ -108,11 +109,15 @@ function App() {
           </TransformControls> */}
           <EffectComposer>
             <Bloom
-              intensity={0.7}
-              luminanceThreshold={0.15}
-              luminanceSmoothing={0.9}
+              intensity={1.4}
+              luminanceThreshold={0.08}
+              luminanceSmoothing={0.85}
+              mipmapBlur
             />
           </EffectComposer>
+          <GizmoHelper>
+            <GizmoViewport />
+          </GizmoHelper>
         </Canvas>
       </div>
     </>
